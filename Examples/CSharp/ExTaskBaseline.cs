@@ -17,7 +17,6 @@
             // ExFor: TaskBaseline.Finish
             // ExFor: TaskBaseline.FixedCost
             // ExFor: TaskBaseline.Interim
-            // ExFor: TaskBaseline.TimephasedData
             // ExSummary: Shows how to get access to a baseline information.
             var project = new Project();
 

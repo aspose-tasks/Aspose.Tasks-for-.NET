@@ -331,6 +331,7 @@
             task.Set(Tsk.Duration, project.GetDuration(1));
             task.Set(Tsk.Finish, new DateTime(2020, 4, 1, 17, 0, 0));
             var resource = project.Resources.Add("Resource");
+            resource.StandardRate = 34.5m;
             project.ResourceAssignments.Add(task, resource);
 
             // ExStart
@@ -340,11 +341,23 @@
 
             project.SetBaseline(BaselineType.Baseline);
 
-            // iterate over timephased data of the resource 
-            foreach (var td in resource.TimephasedData)
+            // iterate over timephased data of the resource
+            Console.WriteLine("Regular work timephased data: ");
+            foreach (var td in resource.GetTimephasedData(task.Start, task.Finish, TimephasedDataType.ResourceWork))
             {
-                Console.WriteLine(td.Start);
-                Console.WriteLine(td.Finish);
+                Console.WriteLine("[{0}] {1} - {2}, {3}", td.TimephasedDataType, td.Start, td.Finish, td.Value);
+            }
+
+            Console.WriteLine("Regular cost timephased data: ");
+            foreach (var td in resource.GetTimephasedData(task.Start, task.Finish, TimephasedDataType.ResourceCost))
+            {
+                Console.WriteLine("[{0}] {1} - {2}, {3}", td.TimephasedDataType, td.Start, td.Finish, td.Value);
+            }
+
+            Console.WriteLine("Baseline timephased data: ");
+            foreach (var td in resource.Baselines[0].TimephasedData)
+            {
+                Console.WriteLine("[{0}] {1} - {2}, {3}", td.TimephasedDataType, td.Start, td.Finish, td.Value);
             }
 
             // ExEnd

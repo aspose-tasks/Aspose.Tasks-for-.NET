@@ -17,7 +17,7 @@
             // ExFor: AssignmentBaseline.GetHashCode
             // ExFor: AssignmentBaseline.Finish
             // ExFor: AssignmentBaseline.Start
-            // ExFor: AssignmentBaseline.TimephasedData
+            // ExFor: Baseline.TimephasedData
             // ExFor: Baseline
             // ExFor: Baseline.BaselineNumber
             // ExFor: Baseline.Bcwp
