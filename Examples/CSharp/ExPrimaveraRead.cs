@@ -28,6 +28,7 @@
         {
             // ExStart:ReadPrimaveraXmlFileAndAccessPrimaveraSpecificProperties
             // ExFor: Task.PrimaveraProperties
+            // ExFor: ResourceAssignment.PrimaveraProperties
             // ExSummary: Shows how to read a project from a Primavera XML and examine tasks' Primavera-specific properties.
             var options = new PrimaveraReadOptions();
             options.ProjectUid = 3883;
@@ -79,6 +80,20 @@
                 Console.WriteLine("Secondary: {0}, {1}", task.PrimaveraProperties.SecondaryConstraintType, task.PrimaveraProperties.SecondaryConstraintDate);
 
                 Console.WriteLine("Units % Complete: {0}", task.PrimaveraProperties.UnitsPercentComplete);
+
+                foreach (var ra in task.Assignments)
+                {
+                    if (ra.Resource == null)
+                    {
+                        continue;
+                    }
+
+                    Console.WriteLine("Resource Assignment for resource '{0}':", ra.Resource.Name);
+                    Console.WriteLine("Start: {0}", ra.Start);
+                    Console.WriteLine("Finish: {0}", ra.Finish);
+                    Console.WriteLine("Assignment budgeted units: {0}", ra.PrimaveraProperties.BudgetedUnits);
+                    Console.WriteLine("Assignment budgeted cost: {0}", ra.PrimaveraProperties.BudgetedCost);
+                }
             }
 
             // ExEnd:ReadPrimaveraXmlFileAndAccessPrimaveraSpecificProperties

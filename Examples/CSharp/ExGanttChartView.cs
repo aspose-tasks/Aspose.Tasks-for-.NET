@@ -78,7 +78,7 @@
         public void SupportForTextStyle()
         {
             // ExStart:SupportForTextStyle
-            // ExFor: GanttChartView.TableTextStyles
+            // ExFor: View.TableTextStyles
             // ExSummary: Shows how to add custom table text styles.
             var project = new Project(DataDir + "Project5.mpp");
             var view = (GanttChartView)project.Views.ToList()[0];
@@ -225,7 +225,7 @@
         public void WorkWithGanttChartViewTextStyles()
         {
             // ExStart
-            // ExFor: GanttChartView.TextStyles
+            // ExFor: View.TextStyles
             // ExSummary: Shows how to read Gantt chart text styles.
             var project = new Project(DataDir + "Project2.mpp");
             project.Set(Prj.StatusDate, project.Get(Prj.StartDate));
